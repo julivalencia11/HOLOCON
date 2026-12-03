@@ -81,3 +81,9 @@ UI (Compose + ViewModel con `StateFlow`) → Repository (`Result<T>`) → ApiSer
 - **Concurrencia en la lista:** `PersonajesViewModel` guarda el `Job` en curso y lo cancela antes de lanzar otra operación; la página solo avanza si la petición tuvo éxito; `reintentar()` repite la última operación que falló.
 - **Pruebas:** el Checkpoint 3.4 está como pruebas JUnit en `app/src/test`.
 - **Bonus — Opción D:** `DetalleViewModel` lee el `id` de la ruta con `SavedStateHandle` y carga en `init` (ver `ANALISIS.md`).
+
+## Video
+
+Recorrido de la app (2:26): Home → Personajes → buscar → Cargar más → Detalle → Volver → Películas → modo avión → Reintentar.
+
+[video_holocron.mp4](video_holocron.mp4)
