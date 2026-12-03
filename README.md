@@ -53,14 +53,12 @@ Búsqueda: `people/?search=sky` → `count: 3`, `next: null`, resultados: Luke S
 `people/?search=xyz` → `{"count":0,"next":null,"previous":null,"results":[]}` con HTTP 200: no es un error, es una lista vacía, por eso la app muestra el estado `Empty`.
 La búsqueda también se pagina: `people/?search=a` devolvió `count: 58` y `next: ".../people/?search=a&page=2"`, por eso "Cargar más" funciona igual en la lista y en la búsqueda.
 
-![people/?search=xyz en el navegador](screenshots/navegador_search_xyz.png)
 
 ### 3. Ids: `people/17/`
 
 - Código HTTP: **404**, con cuerpo `{"detail":"Not found."}`.
 - Conclusión sobre los ids: **no son consecutivos**. Recorriendo las 9 páginas hay 82 personajes con ids del 1 al 83, y el único que falta es el 17. Por eso la fila número 17 de la lista es en realidad el personaje con id 18, y usar la posición como id abriría el personaje equivocado o un 404. El id siempre se saca del campo `url`.
 
-![people/17/ en el navegador](screenshots/navegador_people_17.png)
 
 ### 4. Orden de `films/`
 
